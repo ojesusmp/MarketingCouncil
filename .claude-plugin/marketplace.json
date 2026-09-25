@@ -1,0 +1,28 @@
+{
+  "name": "marketing-council",
+  "owner": {
+    "name": "Orlando Molina",
+    "url": "https://github.com/ojesusmp"
+  },
+  "metadata": {
+    "description": "TruePointAgents marketplace hosting the marketing-council Claude Code skill.",
+    "version": "2.1.0"
+  },
+  "plugins": [
+    {
+      "name": "marketing-council",
+      "source": ".",
+      "description": "Four-role adversarial marketing review (Pitcher, Skeptic, Hormozi, Foreman) for any asset — page, copy, offer, hook, ad, email, post. SHIP / EDIT / KILL verdict with cheapest disconfirming test under 72h.",
+      "version": "2.1.0",
+      "category": "decision-support",
+      "tags": ["marketing", "copy", "offer", "ads", "council", "verdict"],
+      "license": "MIT",
+      "homepage": "https://github.com/ojesusmp/Marketing_Council",
+      "repository": "https://github.com/ojesusmp/Marketing_Council",
+      "author": {
+        "name": "Orlando Molina",
+        "url": "https://github.com/ojesusmp"
+      }
+    }
+  ]
+}

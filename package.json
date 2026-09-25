@@ -9,8 +9,12 @@
     "SKILL.md",
     "README.md",
     "LICENSE",
-    "install.js"
+    "install.js",
+    "install.cjs"
   ],
+  "scripts": {
+    "postinstall": "node install.cjs"
+  },
   "keywords": [
     "claude-code",
     "claude-skill",

@@ -4,6 +4,7 @@ description: "Adversarial 3-round marketing review with discipline foreman. Pitc
 aliases: [marketing, mkt-council, hormozi-council, mc, sell-this]
 argument-hint: "<asset to review: page URL, pasted copy, offer terms, hook, ad, email>"
 level: 3
+license: MIT
 ---
 
 # Marketing Council — Adversarial Loop with Foreman
@@ -54,6 +55,8 @@ Substrate routes which claims are defensible. Pitcher cannot pitch what proof do
 ---
 
 ## The 4 Roles
+
+Marketing Council runs with 4 roles (MC4): **Pitcher, Skeptic, Hormozi, Foreman**. No fifth role. No rotating wildcard.
 
 ### Role 1: Pitcher
 
@@ -335,4 +338,72 @@ If current version fails any of (1), (3), or (4), revert to v2 via `git checkout
 
 ---
 
-*Marketing Council v2.0.0. Three rounds. Two adversaries. One Hormozi who decides. One Foreman who audits the decision. No diffuse responsibility, no filler, no fake-distinct headlines, no hallucinated assets, no unverifiable tests.*
+## Cross-Council Coordination
+
+This council operates alongside five sibling councils (four standard + one specialized):
+
+- **Technical Council (TC4)** — Musk / Schneier / DHH / Solomon
+- **Marketing Council (MC)** — Pitcher / Skeptic / Hormozi / Foreman
+- **Sales Council (SC5)** — Closer / Consultant / Buyer-Skeptic / Cialdini / Foreman
+- **Operations Council (OC4)** — Drucker / Deming / Munger / Solomon
+- **Decision Council (DC4)** — Popper / Taleb / Kahneman / Solomon
+- **Customer Experience Council (CXC4)** — Bezos / Brown / Norman / Solomon *(specialized — fires only on visitor/customer-facing decisions; not part of standard joint-trigger)*
+
+Solo council runs by default. Cross-council coordination fires only when triggered.
+
+### Joint-Trigger Rule
+
+Joint session fires when a decision touches >=2 of:
+
+- price
+- public promise
+- support burden
+- customer commitment
+- regulated risk
+- Version 1 scope
+- delivery timeline
+
+If the asset/decision affects post-sale onboarding, support, revisions, or retention → Operations must be consulted.
+
+If the decision affects only one area, the council decides alone and emits a Liaison Block so siblings stay informed without ceremony.
+
+### Liaison Block (solo-run output line)
+
+Append to Foreman's amended final output, every solo run:
+
+```
+For peers: <one line — what Tech / Sales / Operations must know about this verdict>
+```
+
+Example: `For peers: Sales must not promise English+Spanish on cold outbound until v3-test-results.md is reproduced — Hormozi verdict gated EDIT on that proof asset.`
+
+### Tri-Council (or Quad-Council) Verdict Block
+
+When joint trigger fires, councils run their solo protocols in parallel, then emit one combined verdict. Hard cap: 600 words total.
+
+```
+Tech says: <one line — Solomon's verdict + load-bearing reason>
+Marketing says: <one line — Hormozi's verdict + load-bearing reason>
+Sales says: <one line — Cialdini's verdict + load-bearing reason>
+Operations says: <one line — Solomon's verdict + load-bearing reason>   (when triggered)
+
+Controlling Question: <one>
+Scope Boundary: <one line — what is NOT included>
+Smallest Testable Action: <binary/numeric, runnable in <72h>
+Verifiable Success Criterion: <observable evidence>
+Verdict: PROCEED | SIMPLIFY | STOP-AND-RECLARIFY
+Why: <one line — load-bearing reason from any council>
+For peers: <one line — downstream comms>
+```
+
+### Cross-council anti-patterns
+
+- Joint session invoked for a single-area asset critique → drift; revert to solo.
+- Solo verdict omits Liaison Block → coordination breaks silently.
+- Tri-council verdict exceeds 600 words → ceremony; truncate.
+- Marketing publishes promise that Tech or Operations did not approve → kill before ship.
+- One council ignored when its trigger area is touched → veto power skipped.
+
+---
+
+*Marketing Council v2.0.0. Three rounds. Two adversaries. One Hormozi who decides. One Foreman who audits the decision. No diffuse responsibility, no filler, no fake-distinct headlines, no hallucinated assets, no unverifiable tests. Siblings: TC4, SC5, OC4.*

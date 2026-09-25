@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Marketing Council v3 — explained like you're 10</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --muted: #555;
+    --line: #d8d4cc;
+    --pitcher: #2563eb;
+    --skeptic: #dc2626;
+    --judge: #b45309;
+    --ship: #16a34a;
+    --edit: #ca8a04;
+    --kill: #b91c1c;
+    --soft: #f3efe7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  h1 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 4px; }
+  h2 {
+    font-size: 22px;
+    margin: 40px 0 12px;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 6px;
+  }
+  h3 { font-size: 17px; margin: 18px 0 8px; }
+  p { margin-bottom: 12px; }
+  .lead { color: var(--muted); font-size: 17px; margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+
+  .card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .soft {
+    background: var(--soft);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+  .label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .label.p { background: #dbeafe; color: var(--pitcher); }
+  .label.s { background: #fee2e2; color: var(--skeptic); }
+  .label.j { background: #fef3c7; color: var(--judge); }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.win { color: var(--ship); font-weight: 600; }
+  td.lose { color: var(--muted); text-decoration: line-through; }
+
+  ol, ul { margin: 8px 0 12px 22px; }
+  li { margin-bottom: 4px; }
+
+  code {
+    background: var(--soft);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+  }
+
+  /* SVG graphic styles */
+  .graphic {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  svg { max-width: 100%; height: auto; }
+
+  /* traffic light */
+  .light-row {
+    display: flex;
+    gap: 12px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+  .light {
+    flex: 1;
+    min-width: 200px;
+    padding: 14px;
+    border-radius: 8px;
+    color: white;
+    text-align: center;
+  }
+  .light.ship { background: var(--ship); }
+  .light.edit { background: var(--edit); }
+  .light.kill { background: var(--kill); }
+  .light strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  .light span { font-size: 13px; opacity: 0.95; }
+
+  .footer-note {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<h1>The Marketing Council, explained like you're 10</h1>
+<p class="lead">A skill is a recipe Claude follows. We made a recipe for marketing advice. The first version was bad. The new version is better. Here's why.</p>
+<p class="meta">Read time: 4 minutes &nbsp;·&nbsp; 2026-05-10</p>
+
+<h2>1. What is a "skill"?</h2>
+<p>Think of Claude like a cook. A skill is a recipe card the cook reads before cooking. The recipe tells Claude: <em>"When someone asks for X, do these steps in this order."</em></p>
+<p>Marketing Council is a recipe for: <strong>"Look at someone's website or sales page and tell them what's wrong with it."</strong></p>
+
+<h2>2. The old recipe (v2): twelve advisors at a table</h2>
+<p>Version 2 of the recipe said: <em>"Pretend twelve different marketing experts are sitting at a table. Each one looks at the page from their angle. Then a boss named Hormozi reads everyone's notes and decides what to do."</em></p>
+
+<div class="graphic">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" aria-label="Twelve circles around a table with one boss in the middle">
+  <ellipse cx="300" cy="120" rx="220" ry="80" fill="#f3efe7" stroke="#d8d4cc" stroke-width="2"/>
+  <text x="300" y="118" text-anchor="middle" font-size="13" fill="#555">the table</text>
+  <text x="300" y="135" text-anchor="middle" font-size="11" fill="#999">(where everyone talks)</text>
+  <!-- 12 advisors -->
+  <g font-size="9" text-anchor="middle" fill="#1a1a1a">
+    <circle cx="100" cy="80" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="100" y="83">Copy</text>
+    <circle cx="160" cy="50" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="160" y="53">DR</text>
+    <circle cx="230" cy="35" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="230" y="38">SEO</text>
+    <circle cx="300" cy="30" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="300" y="33">Brand</text>
+    <circle cx="370" cy="35" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="370" y="38">YT</text>
+    <circle cx="440" cy="50" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="440" y="53">TikTok</text>
+    <circle cx="500" cy="80" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="500" y="83">IG</text>
+    <circle cx="500" cy="160" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="500" y="163">Sales</text>
+    <circle cx="440" cy="190" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="440" y="193">Funnel</text>
+    <circle cx="370" cy="205" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="370" y="208">Email</text>
+    <circle cx="230" cy="205" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="230" y="208">Ads</text>
+    <circle cx="160" cy="190" r="18" fill="#dbeafe" stroke="#2563eb"/><text x="160" y="193">PR</text>
+  </g>
+  <!-- boss -->
+  <circle cx="300" cy="120" r="22" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="300" y="123" text-anchor="middle" font-size="10" fill="#b45309" font-weight="700">Boss</text>
+</svg>
+</div>
+
+<p>Sounds smart. It wasn't.</p>
+
+<h2>3. What went wrong with twelve advisors</h2>
+
+<div class="card">
+<h3>Problem 1: They all agreed too easily</h3>
+<p>If you put twelve people in a room, they don't argue much. They take turns saying nice things. The boss reads twelve sets of notes that mostly agree, then nods.</p>
+<p><strong>Result:</strong> the recipe asked for "three different headline ideas" and got three versions of the <em>same</em> idea wearing different hats.</p>
+</div>
+
+<div class="card">
+<h3>Problem 2: They made stuff up to fill space</h3>
+<p>Each advisor had to write a section. If an advisor had nothing useful to say, they made something up so they wouldn't seem useless.</p>
+<p><strong>Result:</strong> the recipe wrote a whole "SEO" section and then said "but skip SEO for now." Filler.</p>
+</div>
+
+<div class="card">
+<h3>Problem 3: They recommended things that didn't exist yet</h3>
+<p>An advisor said "put a link to your demo audio on the page!" The page owner had no demo audio. The recipe forgot to check.</p>
+<p><strong>Result:</strong> page owner gets a list of edits they can't actually make.</p>
+</div>
+
+<h2>4. The new recipe (v3): two arguers and one judge</h2>
+<p>Version 3 throws out the table of twelve. Instead: <strong>two people argue, and one judge decides.</strong></p>
+
+<div class="graphic">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" aria-label="Pitcher on left, Skeptic on right, Judge on top, with arrows showing they argue and judge decides">
+  <!-- Pitcher -->
+  <circle cx="120" cy="140" r="48" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+  <text x="120" y="138" text-anchor="middle" font-size="14" fill="#2563eb" font-weight="700">Pitcher</text>
+  <text x="120" y="156" text-anchor="middle" font-size="11" fill="#555">"It works because..."</text>
+
+  <!-- Skeptic -->
+  <circle cx="480" cy="140" r="48" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+  <text x="480" y="138" text-anchor="middle" font-size="14" fill="#dc2626" font-weight="700">Skeptic</text>
+  <text x="480" y="156" text-anchor="middle" font-size="11" fill="#555">"It breaks because..."</text>
+
+  <!-- Arrows between Pitcher and Skeptic -->
+  <line x1="170" y1="130" x2="430" y2="130" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="430" y1="150" x2="170" y2="150" stroke="#555" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="120" text-anchor="middle" font-size="11" fill="#555">they argue 3 times</text>
+
+  <!-- Judge -->
+  <rect x="245" y="20" width="110" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="300" y="48" text-anchor="middle" font-size="14" fill="#b45309" font-weight="700">Judge</text>
+  <text x="300" y="65" text-anchor="middle" font-size="11" fill="#555">(Hormozi)</text>
+
+  <!-- Lines from arguers to judge -->
+  <line x1="150" y1="100" x2="265" y2="80" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="450" y1="100" x2="335" y2="80" stroke="#999" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- arrow marker -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <polygon points="0 0, 8 4, 0 8" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- verdict bottom -->
+  <text x="300" y="210" text-anchor="middle" font-size="13" fill="#b45309" font-weight="700">Judge picks: SHIP &nbsp;·&nbsp; EDIT &nbsp;·&nbsp; KILL</text>
+</svg>
+</div>
+
+<p>Three characters. Each does one job.</p>
+
+<div class="soft">
+<span class="label p">Pitcher</span><br>
+"This page works! Here's why people will buy. Here's the proof on the page."
+</div>
+<div class="soft">
+<span class="label s">Skeptic</span><br>
+"Nope. Here's the one thing that will break it. Here's a $0, 2-day test that will prove I'm right."
+</div>
+<div class="soft">
+<span class="label j">Judge (Hormozi)</span><br>
+"I read both. Pitcher won round 3 with X. Skeptic won round 3 with Y. Verdict: EDIT. Here are 5 specific changes. Run Skeptic's test by Friday."
+</div>
+
+<h2>5. How the argument works (3 rounds)</h2>
+
+<div class="graphic">
+<svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" aria-label="Three rounds with Pitcher and Skeptic alternating, then judge at end">
+  <g font-size="12" text-anchor="middle">
+    <!-- Round 1 -->
+    <rect x="20" y="20" width="170" height="80" rx="8" fill="#f3efe7" stroke="#d8d4cc"/>
+    <text x="105" y="40" font-weight="700">Round 1</text>
+    <rect x="35" y="50" width="60" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="65" y="74" fill="#2563eb">Pitcher</text>
+    <rect x="115" y="50" width="60" height="40" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="145" y="74" fill="#dc2626">Skeptic</text>
+
+    <!-- Arrow -->
+    <line x1="195" y1="60" x2="215" y2="60" stroke="#555" stroke-width="2" marker-end="url(#arr2)"/>
+
+    <!-- Round 2 -->
+    <rect x="220" y="20" width="170" height="80" rx="8" fill="#f3efe7" stroke="#d8d4cc"/>
+    <text x="305" y="40" font-weight="700">Round 2</text>
+    <rect x="235" y="50" width="60" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="265" y="74" fill="#2563eb">Pitcher</text>
+    <rect x="315" y="50" width="60" height="40" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="345" y="74" fill="#dc2626">Skeptic</text>
+
+    <line x1="395" y1="60" x2="415" y2="60" stroke="#555" stroke-width="2" marker-end="url(#arr2)"/>
+
+    <!-- Round 3 -->
+    <rect x="420" y="20" width="170" height="80" rx="8" fill="#f3efe7" stroke="#d8d4cc"/>
+    <text x="505" y="40" font-weight="700">Round 3</text>
+    <rect x="435" y="50" width="60" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="465" y="74" fill="#2563eb">Pitcher</text>
+    <rect x="515" y="50" width="60" height="40" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="545" y="74" fill="#dc2626">Skeptic</text>
+
+    <!-- Down arrow -->
+    <line x1="305" y1="110" x2="305" y2="170" stroke="#555" stroke-width="2" marker-end="url(#arr2)"/>
+    <text x="320" y="140" text-anchor="start" fill="#555">judge reads all 6</text>
+
+    <!-- Judge -->
+    <rect x="220" y="180" width="170" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="305" y="205" font-weight="700" fill="#b45309">Judge decides</text>
+    <text x="305" y="225" font-size="11" fill="#555">SHIP / EDIT / KILL</text>
+
+    <!-- Notes under rounds -->
+    <text x="105" y="120" font-size="10" fill="#777">first claim &amp; first attack</text>
+    <text x="305" y="120" font-size="10" fill="#777">Pitcher answers, Skeptic finds new flaw</text>
+    <text x="505" y="120" font-size="10" fill="#777">final claim &amp; cheapest test</text>
+  </g>
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <polygon points="0 0, 8 4, 0 8" fill="#555"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<p>Each round is short (about 150 words per character). Three rounds × two characters = six short bursts. Then the judge writes one paragraph. Done.</p>
+
+<h2>6. The gate before the argument starts</h2>
+<p>Before any character speaks, the recipe asks the page owner three questions:</p>
+
+<div class="graphic">
+<svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" aria-label="Three gate questions before argument">
+  <g font-size="13" text-anchor="middle">
+    <rect x="20" y="40" width="170" height="80" rx="8" fill="#fafaf7" stroke="#16a34a" stroke-width="2"/>
+    <text x="105" y="68" font-weight="700">Q1</text>
+    <text x="105" y="92" font-size="12">Is the page live?</text>
+
+    <rect x="215" y="40" width="170" height="80" rx="8" fill="#fafaf7" stroke="#16a34a" stroke-width="2"/>
+    <text x="300" y="68" font-weight="700">Q2</text>
+    <text x="300" y="92" font-size="12">Any customers yet?</text>
+
+    <rect x="410" y="40" width="170" height="80" rx="8" fill="#fafaf7" stroke="#16a34a" stroke-width="2"/>
+    <text x="495" y="68" font-weight="700">Q3</text>
+    <text x="495" y="92" font-size="12">What proof exists?</text>
+  </g>
+</svg>
+</div>
+
+<p>Why the gate? It stops the recipe from saying things like <em>"add your demo audio link!"</em> when no demo audio exists. The argument now knows what's real and what's wishful.</p>
+
+<h2>7. The verdict: a traffic light</h2>
+<p>The judge always picks one of three colors. No "maybe." No "consider both options." Pick one.</p>
+
+<div class="light-row">
+  <div class="light ship">
+    <strong>SHIP</strong>
+    <span>page is fine. Send it.</span>
+  </div>
+  <div class="light edit">
+    <strong>EDIT</strong>
+    <span>page is close. Make these specific changes.</span>
+  </div>
+  <div class="light kill">
+    <strong>KILL</strong>
+    <span>page is broken at the foundation. Start over.</span>
+  </div>
+</div>
+
+<p>If the judge picks EDIT, you get a numbered list of changes. Each change has: where on the page, what's there now, what to replace it with, and why.</p>
+
+<h2>8. We tested it. Here's what happened.</h2>
+<p>We took a real example: a half-built landing page (TruePoint Agents, an AI receptionist business). We ran the old recipe (v2) and the new recipe (v3) on the same page.</p>
+
+<table>
+<thead>
+<tr><th>Measure</th><th>Old (v2)</th><th>New (v3)</th></tr>
+</thead>
+<tbody>
+<tr><td>Total words written</td><td class="lose">~2,500</td><td class="win">~1,500 (60%)</td></tr>
+<tr><td>Real flaws caught</td><td>3</td><td class="win">5</td></tr>
+<tr><td>Recommended fake stuff (assets that don't exist)</td><td class="lose">1</td><td class="win">0</td></tr>
+<tr><td>Caught the bad Spanish translation</td><td class="lose">no (only on second pass)</td><td class="win">yes (on first pass)</td></tr>
+<tr><td>Final answer style</td><td>3 options to pick from</td><td class="win">one verdict + 5 specific edits</td></tr>
+</tbody>
+</table>
+
+<h2>9. Why this is better, in one sentence each</h2>
+<ol>
+  <li><strong>Two arguers can't agree to be polite.</strong> They have opposite jobs. So they actually disagree.</li>
+  <li><strong>No advisor has to fill space.</strong> If there's nothing to attack, Skeptic doesn't write anything. If there's nothing to defend, Pitcher concedes.</li>
+  <li><strong>The gate stops fake recommendations.</strong> Recipe knows what exists before it suggests changes.</li>
+  <li><strong>The judge has to pick a color.</strong> No hedging.</li>
+  <li><strong>Every Skeptic round comes with a $0 test.</strong> If the page owner runs the test, they get real data, not opinions.</li>
+</ol>
+
+<h2>10. What's next</h2>
+<p>The new recipe lives in a draft file (<code>marketing-council-v3.md</code>) next to the old recipe. To swap, the page owner says yes to three small decisions:</p>
+<ol>
+  <li>Replace the old recipe? (recommend: yes)</li>
+  <li>Make the two arguers truly separate (more accurate but costs 2x)? (recommend: not yet)</li>
+  <li>Use the same trigger word so users get the new recipe automatically? (recommend: yes)</li>
+</ol>
+<p>The old recipe is saved with a tag (<code>v1.1.0</code>). If the new recipe ever fails, one git command rolls it back.</p>
+
+<div class="footer-note">
+This explainer file lives at <code>~/.claude/skills/marketing-council/v3-explainer.html</code>. Open in any browser. No internet needed. Edit freely.
+</div>
+
+</body>
+</html>
